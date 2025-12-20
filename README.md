@@ -1,5 +1,5 @@
 # MAT292\_Crowds
-Code for A Mathematical Model for Student Flow Through a Bottleneck
+Code for A Mathematical Model: Crowd Flow Through a Lecture Hall
 
 This specifically analyzes the flow of students moving in and out of lecture hall [MC254](https://lsm.utoronto.ca/webapp/f?p=210:1::::::) using a modified social force model. 
 
