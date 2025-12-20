@@ -7,22 +7,33 @@
 #     python domain_room.py
 #
 # License: GPL
-# 
-# Modified by Jessica Chen
 
 """
-Create a domain based off of the MC254 floor plan. The dimensions of the
-hallway are determined by photos taken of the hallway.
+Modified by Jessica Chen
+    Jessica Chen <jessi.chen@mail.utoronto.ca>
+
+Create a domain based off of the MC254 floor plan. 
+The dimensions of the hallway are determined by photos 
+of the hallway.
+
+KEY NOTES
+- use the og docs for the normal Social Force Model
+- use the altered docs for our density-dependent 
+  Social Force Model
+- for more detailed visualization of the domain, see 
+  `MC254hall_domain.ipynb`
 """
+
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 
+# og docs
 #from cromosim.domain import Domain
-from cromosim.domain import Destination
-
 # altered docs
 from domain_dd import Domain
+
+from cromosim.domain import Destination
 
 # To create a Domain object from a background image
 scale = 2/102 
@@ -61,8 +72,6 @@ rect = Rectangle(((153+673+100)*scale, (248-6)*scale), 8*scale, 82*scale)
 dom.add_shape(rect, outline_color=wall_color, fill_color=wall_color)
 
 # Seats
-# - added 5 to block off the tiny gaps near the wall just in case
-#   those cause problems
 # longer (top row) seats
 #     Rectangle( (anchor_x,anchor_y), width, height, angle=0, rotation_point=0 )
 for i in range(0, 12):
@@ -139,12 +148,25 @@ dom.add_shape(rect, outline_color=wall_color, fill_color=wall_color)
 
 # ~~~~
 
+# block the top door for most people moving out ~~~~~~
+limited = [0, 0, 255]
+#     Line2D(xdata, ydata, linewidth)
+line = Line2D([4.83+3*scale, 4.83+3*scale], [11.71, 12.61], linewidth=2)
+dom.add_shape(line, outline_color=limited, fill_color=limited)
+
+# second door objects for this separate group
+door_color2 = [0, 255, 255]
+
+#     Line2D(xdata, ydata, linewidth)
+line = Line2D([(153-7+100-7)*scale-((0.27/693)*341 + 0.75 + (671.9/1591.5)*0.422)+(6*scale)-(75/346)-(4277/5536), (153-7+100-7)*scale-((0.27/693)*341 + 0.75 + (671.9/1591.5)*0.422)+(6*scale)-(75/346)], [(248-6+24+45+288+45+15)*scale-(220/280551)*2546.9+3*scale+1*scale, (248-6+24+45+288+45+15)*scale-(220/280551)*2546.9+3*scale+1*scale], linewidth=2)
+dom.add_shape(line, outline_color=door_color2, fill_color=door_color2)
+
+line = Line2D([(153-7+100-7)*scale-((0.27/693)*341 + 0.75 + (671.9/1591.5)*0.422)+(6*scale)-(75/346)-2*(4277/5536)-(35/692), (153-7+100-7)*scale-((0.27/693)*341 + 0.75 + (671.9/1591.5)*0.422)+(6*scale)-(75/346)-(4277/5536)-(35/692)], [(248-6+24+45+288+45+15)*scale-(220/280551)*2546.9+3*scale+1*scale, (248-6+24+45+288+45+15)*scale-(220/280551)*2546.9+3*scale+1*scale], linewidth=2)
+dom.add_shape(line, outline_color=door_color2, fill_color=door_color2)
+
+# ~~~~
+
 # more destinations in aisles ~~~~~
-# POSSIBLE CHANGES
-# - might need to split between top and bottom if they 
-#   only go to one
-# - might need to stop grouping multiple aisles if they 
-#   just go to the closest one
 
 # first 7 aisles
 n = 7
@@ -187,6 +209,10 @@ dom.plot(id=1, title="Domain")
 # hallway doors
 dest = Destination(name='door', colors=[door_color],
                    excluded_colors=[wall_color])
+dom.add_destination(dest)
+# hallway doors w/ top door excluded
+dest = Destination(name='door2', colors=[door_color2],
+                   excluded_colors=[wall_color, limited])
 dom.add_destination(dest)
 
 # aisles index 0-7
