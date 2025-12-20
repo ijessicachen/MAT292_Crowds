@@ -7,29 +7,26 @@ The code is largely built using cromosim ([docs](https://www.cromosim.fr/), [Git
 
 ## How to Run
 
-The results from the report can be replicated by 
+Intall cromosim
+```bash
+pip install cromosim
+```
+
+Launch Command
+```bash
+python MC254_social.py --json input_MC254hall.json
+```
+
+For running simulations
+- seeds 4, 11, and 30 in the json file are guaranteed to work with the current parameters
+- other seeds may also work if the parameters are also adjusted.
 
 ## How it Works
-`MC254_social.py` is the main file
-- It processes `input_MC254hall.json` for information about the students (`groups`), `sensors`, and simulation paramaters. More information about the json file can be found in the [cromosim micro doce](https://www.cromosim.fr/example_micro.html#social-force-model), and in `input_MC254hall.md`.
-- It imports the domain the simulation runs on from `MC254hall_domain.py`. [More information below](#mc254hall_domain.py)
-- Lastly, it has a Main Loop that uses the social force model. This loop uses parts of the 
 
-Specific parts of this loop are altered to fit our density-dependent model. [More information below](#density-dependent-model)
+`MC254_social.py` is the main file, it contains the loop that uses the social force model among other things.
+- It processes `input_MC254hall.json` for information about the `groups`, `sensors`, and simulation paramaters. More information about the json file can be found in `input_MC254hall.md`.
+- It imports the domain the simulation runs on from `MC254hall_domain.py`
+- the `cromosim.domain` docs are altered to run our density-dependent model as can be seen in `domain_dd.py`
+- the `cromosim.micro` docs are slightly altered to allow better visualization of velocities. More information can be found in `micro_edits.py`
 
-### MC254hall\_domain.py
-
-The key parts of constructing a domain are creating `walls` and `destinations`. These properties are defined by their colour and added to the domain using `matplotlib` shapes.
-
-`walls`
-- These are black in this code and cannot be crossed by any group. People also have contacts with walls just like they have contacts with other people.
-
-`destinations`
-- These are a variation of red in this code and represent where certain groups are trying to go.
-- There are 2 main groups in this code, 1 group going out and 1 group going in
-    - the group going out has the same destination, the hallway doors which are in the brightest red.
-    - the group going in has several destinations for the several aisles they file into and these are depicted in various shades of pink.
-
-### Density-Dependent Model
-
-Not done this yet!
+More information on each these files can be found within them, they all have `KEY NOTES` about them listed at the top of the file (with the exception of the json file where the relevant comments can be found in `input_MC254hall.md`)
